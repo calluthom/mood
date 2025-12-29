@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum MoodType {
+  Pleasant
+  Sad
+  Excited
+}
+
+model Mood {
+  id        Int      @id @default(autoincrement())
+  type      MoodType
+  createdAt DateTime @default(now())
+}
