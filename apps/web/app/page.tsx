@@ -1,22 +1,6 @@
-import Image, { type ImageProps } from 'next/image';
+import Image from 'next/image';
 import styles from './page.module.css';
 import { api } from './lib/api';
-
-type Props = Omit<ImageProps, 'src'> & {
-  srcLight: string;
-  srcDark: string;
-};
-
-const ThemeImage = (props: Props) => {
-  const { srcLight, srcDark, ...rest } = props;
-
-  return (
-    <>
-      <Image {...rest} src={srcLight} className="imgLight" />
-      <Image {...rest} src={srcDark} className="imgDark" />
-    </>
-  );
-};
 
 export default async function Home() {
   const message = await api<string>('');
@@ -24,7 +8,7 @@ export default async function Home() {
     <div className={styles.page}>
       <main className={styles.main}>
         <ol>
-          <li>Here's the message: {message}</li>
+          <li>The message: {message}</li>
         </ol>
       </main>
       <footer className={styles.footer}>
