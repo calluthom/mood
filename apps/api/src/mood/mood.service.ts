@@ -1,15 +1,21 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { MoodType } from '@repo/database';
+import { MoodGateway } from './mood.gateway';
 
 @Injectable()
 export class MoodService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly moodGateway: MoodGateway,
+  ) {}
 
   async create(type: MoodType) {
-    return this.prisma.mood.create({
+    const mood = await this.prisma.mood.create({
       data: { type },
     });
+    this.moodGateway.broadcastMoodCreated(mood);
+    return mood;
   }
 
   async findAll() {
