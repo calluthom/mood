@@ -1,3 +1,18 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Lavender */
+  --color-lavender-100: #f1f5fe;
+  --color-lavender-200: #c2c0fa;
+  --color-lavender-300: #8582dd;
+
+  /* Midnight */
+  --color-midnight-100: #f5f6f4;
+  --color-midnight-200: #c6c5c5;
+  --color-midnight-300: #6c757d;
+  --color-midnight-400: #2e2f39;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
