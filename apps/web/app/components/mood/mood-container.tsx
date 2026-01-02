@@ -1,26 +1,52 @@
 'use client';
 
-import { Mood } from '@repo/database';
+import { MoodType } from '@repo/database';
 import Image from 'next/image';
 import { useMemo } from 'react';
 import Lottie from '../lottie/lottie';
 import { useTranslations } from 'next-intl';
+import { useMood } from '../../providers/mood-provider';
 
-interface MoodContainerProps {
-  mood: Mood;
-}
-export default function MoodContainer({ mood }: MoodContainerProps) {
+const moodTheme: Record<
+  MoodType,
+  { heading: string; subheading: string; body: string }
+> = {
+  Pleasant: {
+    heading: 'text-midnight-400',
+    subheading: 'text-midnight-300',
+    body: 'text-midnight-400',
+  },
+  Excited: {
+    heading: 'text-white',
+    subheading: 'text-white',
+    body: 'text-white',
+  },
+  Sad: {
+    heading: 'text-white',
+    subheading: 'text-midnight-100',
+    body: 'text-lavender-100 text-[22px]',
+  },
+};
+
+export default function MoodContainer() {
   const t = useTranslations();
+  const { currentMood } = useMood();
+
+  if (currentMood === null) {
+    return <div>Empty State</div>;
+  }
+
+  const theme = moodTheme[currentMood.type];
 
   const getBackground = useMemo(() => {
-    switch (mood.type) {
+    switch (currentMood.type) {
       case 'Pleasant':
         return (
           <Image
             src="/backgrounds/pleasant.svg"
             alt="Pleasant background"
             fill
-            className="object-center"
+            className="object-center rounded-2xl"
           />
         );
       case 'Excited':
@@ -29,7 +55,7 @@ export default function MoodContainer({ mood }: MoodContainerProps) {
             src="/backgrounds/excited.svg"
             alt="Excited background"
             fill
-            className="object-center"
+            className="object-center rounded-2xl"
           />
         );
       case 'Sad':
@@ -38,21 +64,21 @@ export default function MoodContainer({ mood }: MoodContainerProps) {
             src="/backgrounds/sad.svg"
             alt="Sad background"
             fill
-            className="object-center"
+            className="object-center rounded-2xl"
           />
         );
     }
-  }, [mood.type]);
+  }, [currentMood.type]);
 
   const getEmojiLottie = useMemo(() => {
-    switch (mood.type) {
+    switch (currentMood.type) {
       case 'Pleasant':
         return (
           <Lottie
             src="/emojis/pleasant.json"
             loop
             autoplay
-            style={{ height: 200, width: 200 }}
+            style={{ height: 260, width: 260 }}
           />
         );
       case 'Excited':
@@ -61,7 +87,7 @@ export default function MoodContainer({ mood }: MoodContainerProps) {
             src="/emojis/excited.json"
             loop
             autoplay
-            style={{ height: 200, width: 200 }}
+            style={{ height: 260, width: 260 }}
           />
         );
       case 'Sad':
@@ -70,25 +96,25 @@ export default function MoodContainer({ mood }: MoodContainerProps) {
             src="/emojis/sad.json"
             loop
             autoplay
-            style={{ height: 200, width: 200 }}
+            style={{ height: 260, width: 260 }}
           />
         );
     }
-  }, [mood.type]);
+  }, [currentMood.type]);
 
   return (
     <div className="relative flex flex-col items-center justify-center h-full w-full">
       <div className="absolute inset-0 -z-10">{getBackground}</div>
-      <h1 className="text-caption text-midnight-300">
+      <h1 className={`text-caption ${theme.subheading}`}>
         {t('mood.mood_container.current_mood')}
       </h1>
-      <h1 className="text-display text-midnight-400">
+      <h1 className={`text-display ${theme.heading}`}>
         {t('mood.mood_container.mood_feeling', {
-          mood: mood.type.toLowerCase(),
+          mood: currentMood.type.toLowerCase(),
         })}
       </h1>
-      <p className="text-body">
-        {t(`mood.mood_container.body.${mood.type.toLowerCase()}`)}
+      <p className={`text-body ${theme.body}`}>
+        {t(`mood.mood_container.body.${currentMood.type.toLowerCase()}`)}
       </p>
       {getEmojiLottie}
     </div>
