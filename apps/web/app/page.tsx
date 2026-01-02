@@ -17,7 +17,7 @@ export default async function Home() {
           <li>Latest mood: {moods[0]?.type}</li>
         </ol>
         <Lottie
-          src="/emojis/pleasant2.lottie"
+          src="/emojis/sad.json"
           loop
           autoplay
           style={{ height: 200, width: 200 }}
