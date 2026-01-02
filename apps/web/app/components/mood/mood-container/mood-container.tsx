@@ -3,9 +3,9 @@
 import { MoodType } from '@repo/database';
 import Image from 'next/image';
 import { useMemo } from 'react';
-import Lottie from '../lottie/lottie';
+import Lottie from '../../lottie';
 import { useTranslations } from 'next-intl';
-import { useMood } from '../../providers/mood-provider';
+import { useMood } from '../../../providers/mood-provider';
 
 const moodTheme: Record<
   MoodType,

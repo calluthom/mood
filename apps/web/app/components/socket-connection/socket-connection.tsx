@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useSocket } from '../hooks/useSocket';
+import { useSocket } from '../../hooks/useSocket';
 import { Mood } from '@repo/database';
 
-export function SocketConnection() {
+export default function SocketConnection() {
   const { socket, isConnected } = useSocket();
   const [latestMood, setLatestMood] = useState<Mood | null>(null);
 
