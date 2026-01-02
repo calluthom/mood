@@ -11,6 +11,45 @@
   --color-midnight-200: #c6c5c5;
   --color-midnight-300: #6c757d;
   --color-midnight-400: #2e2f39;
+
+  /* Typography Scale */
+  --font-size-display: 48px;
+  --font-size-heading: 24px;
+  --font-size-body: 18px;
+  --font-size-label: 16px;
+  --font-size-caption: 14px;
+  --font-size-small: 12px;
+}
+
+/* Typography scale classes */
+.text-display {
+  font-size: 48px;
+  font-weight: 800; /* extra bold */
+}
+
+.text-heading {
+  font-size: 24px;
+  font-weight: 700; /* bold */
+}
+
+.text-body {
+  font-size: 18px;
+  font-weight: 400; /* regular */
+}
+
+.text-label {
+  font-size: 16px;
+  font-weight: 800; /* extra bold */
+}
+
+.text-caption {
+  font-size: 14px;
+  font-weight: 600; /* semi bold */
+}
+
+.text-small {
+  font-size: 12px;
+  font-weight: 400; /* regular */
 }
 
 :root {

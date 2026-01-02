@@ -1,29 +1,27 @@
-import styles from './page.module.css';
 import { api } from './lib/api';
-import Lottie from './components/lottie/lottie';
-import { SocketConnection } from './components/socket-connection';
 import { Mood } from '@repo/database';
+import MoodContainer from './components/mood/mood-container';
 
 export default async function Home() {
-  const message = await api<string>('');
   const moods = await api<Mood[]>('/moods');
 
+  const latestMood = moods[0];
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <SocketConnection />
-        <ol>
+    latestMood && (
+      <div className="flex h-screen">
+        <main className="flex-1 flex flex-col items-center justify-center p-8">
+          {/* <SocketConnection /> */}
+          {/* <ol>
           <li>The message: {message}</li>
           <li>Latest mood: {moods[0]?.type}</li>
-        </ol>
-        <Lottie
-          src="/emojis/sad.json"
-          loop
-          autoplay
-          style={{ height: 200, width: 200 }}
-        />
-      </main>
-      <footer className={styles.footer}></footer>
-    </div>
+        </ol> */}
+          <MoodContainer
+            mood={{ id: 1, type: 'Excited', createdAt: new Date() }}
+          />
+        </main>
+        <footer className="p-4"></footer>
+      </div>
+    )
   );
 }

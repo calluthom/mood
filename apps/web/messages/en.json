@@ -1,0 +1,18 @@
+{
+  "mood": {
+    "mood_type": {
+      "pleasant": "Pleasant",
+      "excited": "Excited",
+      "sad": "Sad"
+    },
+    "mood_container": {
+      "current_mood": "CURRENT MOOD",
+      "mood_feeling": "You’re feeling {mood}",
+      "body": {
+        "pleasant": "Feeling on top of the world, are we? Must be all those endorphins doing their happy dance!",
+        "excited": "Buckle up, buttercup! Someone's got an extra sparkle in their step today!",
+        "sad": "Got the blues, huh? Remember, even clouds have silver linings. We're here for you."
+      }
+    }
+  }
+}
