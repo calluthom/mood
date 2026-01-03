@@ -26,7 +26,8 @@ const sizeTheme: Record<
     emoji: 'size-12',
   },
   [MoodCardSize.Large]: {
-    container: 'flex-col rounded-4xl items-center gap-2 w-[252px] h-[242px] justify-center',
+    container:
+      'flex-col rounded-4xl items-center gap-2 w-[252px] h-[242px] justify-center',
     moodText: 'text-heading',
     timeText: '',
     emoji: 'size-16',
@@ -46,9 +47,11 @@ export default function MoodCard({
       onClick={onClick}
       className={`group flex ${theme.container} bg-white cursor-pointer hover:bg-[#C2C0FA80] transition-colors`}
     >
-      <div className={`relative ${theme.emoji} group-hover:brightness-75 transition-all`}>
+      <div
+        className={`relative ${theme.emoji} group-hover:brightness-75 transition-all`}
+      >
         <Image
-          src={`/emojis/${moodType.toLowerCase()}.svg`}
+          src={`/emojis/${moodType.toLowerCase()}.png`}
           alt={`mood emoji ${moodType.toLowerCase()}`}
           fill
         />
