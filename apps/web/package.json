@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "wait-on tcp:localhost:3001 && next dev --port 3000",
     "build": "next build",
-    "start": "next start",
+    "start": "wait-on tcp:localhost:3001 && next start",
     "lint": "eslint .",
     "check-types": "next typegen && tsc --noEmit"
   },

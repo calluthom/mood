@@ -3,6 +3,8 @@ import { MoodProvider } from './providers/mood-provider';
 import MoodSideBar from './components/mood/mood-side-bar';
 import { getMoods } from './lib/mood-api';
 
+export const dynamic = 'force-dynamic';
+
 export default async function Home() {
   const moods = await getMoods();
 
