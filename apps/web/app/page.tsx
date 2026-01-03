@@ -1,5 +1,3 @@
-import { api } from './lib/api';
-import { Mood } from '@repo/database';
 import MoodContainer from './components/mood/current-mood';
 import { MoodProvider } from './providers/mood-provider';
 import MoodSideBar from './components/mood/mood-side-bar';

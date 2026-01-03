@@ -1,11 +1,4 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Body,
-  Param,
-  ParseIntPipe,
-} from '@nestjs/common';
+import { Controller, Get, Post, Body } from '@nestjs/common';
 import { MoodService } from './mood.service';
 import { MoodType } from '@repo/database';
 
@@ -21,10 +14,5 @@ export class MoodController {
   @Get()
   findAll() {
     return this.moodService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
-    return this.moodService.findOne(id);
   }
 }
