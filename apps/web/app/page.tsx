@@ -1,7 +1,8 @@
 import { api } from './lib/api';
 import { Mood } from '@repo/database';
-import MoodContainer from './components/mood/mood-container';
+import MoodContainer from './components/mood/current-mood';
 import { MoodProvider } from './providers/mood-provider';
+import MoodSideBar from './components/mood/mood-side-bar';
 
 export default async function Home() {
   const moods = await api<Mood[]>('/moods');
@@ -9,10 +10,10 @@ export default async function Home() {
   return (
     <MoodProvider initialMoods={moods}>
       <div className="flex h-screen">
-        <main className="flex-1 flex flex-col items-center justify-center p-8">
+        <main className="flex-1 flex items-center justify-center">
           <MoodContainer />
         </main>
-        <footer className="p-4"></footer>
+        <MoodSideBar />
       </div>
     </MoodProvider>
   );

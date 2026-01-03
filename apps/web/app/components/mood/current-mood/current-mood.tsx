@@ -28,17 +28,13 @@ const moodTheme: Record<
   },
 };
 
-export default function MoodContainer() {
+export default function CurrentMood() {
   const t = useTranslations();
   const { currentMood } = useMood();
 
-  if (currentMood === null) {
-    return <div>Empty State</div>;
-  }
-
-  const theme = moodTheme[currentMood.type];
-
   const getBackground = useMemo(() => {
+    if (!currentMood) return;
+
     switch (currentMood.type) {
       case 'Pleasant':
         return (
@@ -46,7 +42,7 @@ export default function MoodContainer() {
             src="/backgrounds/pleasant.svg"
             alt="Pleasant background"
             fill
-            className="object-center rounded-2xl"
+            className="object-cover rounded-3xl"
           />
         );
       case 'Excited':
@@ -55,7 +51,7 @@ export default function MoodContainer() {
             src="/backgrounds/excited.svg"
             alt="Excited background"
             fill
-            className="object-center rounded-2xl"
+            className="object-cover rounded-3xl"
           />
         );
       case 'Sad':
@@ -64,13 +60,15 @@ export default function MoodContainer() {
             src="/backgrounds/sad.svg"
             alt="Sad background"
             fill
-            className="object-center rounded-2xl"
+            className="object-cover rounded-3xl"
           />
         );
     }
-  }, [currentMood.type]);
+  }, [currentMood]);
 
   const getEmojiLottie = useMemo(() => {
+    if (!currentMood) return;
+
     switch (currentMood.type) {
       case 'Pleasant':
         return (
@@ -100,7 +98,14 @@ export default function MoodContainer() {
           />
         );
     }
-  }, [currentMood.type]);
+  }, [currentMood]);
+
+  if (currentMood === null) {
+    // TODO: Empty State
+    return <div>Empty State</div>;
+  }
+
+  const theme = moodTheme[currentMood.type];
 
   return (
     <div className="relative flex flex-col items-center justify-center h-full w-full">
