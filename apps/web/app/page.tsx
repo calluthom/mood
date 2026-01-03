@@ -3,9 +3,10 @@ import { Mood } from '@repo/database';
 import MoodContainer from './components/mood/current-mood';
 import { MoodProvider } from './providers/mood-provider';
 import MoodSideBar from './components/mood/mood-side-bar';
+import { getMoods } from './lib/mood-api';
 
 export default async function Home() {
-  const moods = await api<Mood[]>('/moods');
+  const moods = await getMoods();
 
   return (
     <MoodProvider initialMoods={moods}>

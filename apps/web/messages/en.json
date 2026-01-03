@@ -13,6 +13,14 @@
         "excited": "Buckle up, buttercup! Someone's got an extra sparkle in their step today!",
         "sad": "Got the blues, huh? Remember, even clouds have silver linings. We're here for you."
       }
+    },
+    "mood_side_bar": {
+      "cta": {
+        "title": "LOG MOOD",
+        "modal": {
+          "title": "What mood are you in today?"
+        }
+      }
     }
   }
 }

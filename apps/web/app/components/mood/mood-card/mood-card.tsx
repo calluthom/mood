@@ -1,6 +1,6 @@
 'use client';
 
-import { Mood } from '@repo/database';
+import type { MoodType } from '@repo/database';
 import Image from 'next/image';
 
 export enum MoodCardSize {
@@ -10,7 +10,8 @@ export enum MoodCardSize {
 
 interface MoodCardProps {
   size?: MoodCardSize;
-  mood: Mood;
+  moodType: MoodType;
+  createdAt?: string;
   onClick: () => void;
 }
 
@@ -25,15 +26,16 @@ const sizeTheme: Record<
     emoji: 'size-12',
   },
   [MoodCardSize.Large]: {
-    container: 'flex-col rounded-4xl',
+    container: 'flex-col rounded-4xl items-center gap-2 w-[252px] h-[242px] justify-center',
     moodText: 'text-heading',
-    timeText: '', // No time text on the large cards
+    timeText: '',
     emoji: 'size-16',
   },
 };
 
 export default function MoodCard({
-  mood,
+  moodType,
+  createdAt,
   size = MoodCardSize.Regular,
   onClick,
 }: MoodCardProps) {
@@ -42,18 +44,18 @@ export default function MoodCard({
   return (
     <button
       onClick={onClick}
-      className={`flex ${theme.container}  bg-white cursor-pointer hover:bg-lavender-200 hover:opacity-50 transition-opacity`}
+      className={`group flex ${theme.container} bg-white cursor-pointer hover:bg-[#C2C0FA80] transition-colors`}
     >
-      <div className={`relative ${theme.emoji}`}>
+      <div className={`relative ${theme.emoji} group-hover:brightness-75 transition-all`}>
         <Image
-          src={`/emojis/${mood.type.toLowerCase()}.svg`}
-          alt={`mood emoji ${mood.type.toLowerCase()}`}
+          src={`/emojis/${moodType.toLowerCase()}.svg`}
+          alt={`mood emoji ${moodType.toLowerCase()}`}
           fill
         />
       </div>
       <div className="flex flex-col gap-1">
-        <span className={theme.moodText}>{mood.type}</span>
-        <span className={theme.timeText}>{new Date(mood.createdAt).toDateString()}</span>
+        <span className={theme.moodText}>{moodType}</span>
+        {createdAt && <span className={theme.timeText}>{createdAt}</span>}
       </div>
     </button>
   );

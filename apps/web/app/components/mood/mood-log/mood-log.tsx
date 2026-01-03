@@ -11,7 +11,8 @@ export default function MoodLog() {
       {allMoods.map((mood, index) => (
         <MoodCard
           key={index}
-          mood={mood}
+          moodType={mood.type}
+          createdAt={new Date(mood.createdAt).toDateString()}
           onClick={() => console.log('hello')}
         />
       ))}
