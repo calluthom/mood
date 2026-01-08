@@ -1,7 +1,7 @@
 import { getRequestConfig } from 'next-intl/server';
 
 export default getRequestConfig(async () => {
-  // Static for now, we'll change this later
+  // Set to english, but could be dynamic based on request headers or user preferences
   const locale = 'en';
 
   return {
