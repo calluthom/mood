@@ -34,8 +34,29 @@ export default function CurrentMood() {
   const backgrounds = ['Pleasant', 'Excited', 'Sad'] as const;
 
   if (selectedMood === null) {
-    // TODO: Empty State
-    return <div>Empty State</div>;
+    return (
+      <div className="relative flex flex-col items-center justify-center h-full w-full gap-8">
+        <div className="absolute inset-0 -z-10">
+          <Image
+            src="/backgrounds/pleasant.svg"
+            alt="Empty state background"
+            fill
+            className="object-cover rounded-3xl opacity-50"
+          />
+        </div>
+        <div className="flex flex-col items-center text-center px-8">
+          <h1 className="text-caption text-midnight-300">
+            {t('mood.mood_container.empty_state.subtitle')}
+          </h1>
+          <h1 className="text-display text-midnight-400">
+            {t('mood.mood_container.empty_state.title')}
+          </h1>
+          <p className="text-body text-midnight-400 max-w-md">
+            {t('mood.mood_container.empty_state.body')}
+          </p>
+        </div>
+      </div>
+    );
   }
 
   const theme = moodTheme[selectedMood.type];
