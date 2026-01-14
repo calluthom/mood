@@ -29,16 +29,16 @@ const moodTheme: Record<
 
 export default function CurrentMood() {
   const t = useTranslations();
-  const { currentMood } = useMood();
+  const { selectedMood } = useMood();
 
   const backgrounds = ['Pleasant', 'Excited', 'Sad'] as const;
 
-  if (currentMood === null) {
+  if (selectedMood === null) {
     // TODO: Empty State
     return <div>Empty State</div>;
   }
 
-  const theme = moodTheme[currentMood.type];
+  const theme = moodTheme[selectedMood.type];
 
   return (
     <div className="relative flex flex-col items-center justify-center h-full w-full gap-12">
@@ -50,7 +50,7 @@ export default function CurrentMood() {
             alt={`${mood} background`}
             fill
             className={`object-cover rounded-3xl transition-opacity duration-500 ${
-              currentMood?.type === mood ? 'opacity-100' : 'opacity-0'
+              selectedMood?.type === mood ? 'opacity-100' : 'opacity-0'
             }`}
           />
         ))}
@@ -61,15 +61,15 @@ export default function CurrentMood() {
         </h1>
         <h1 className={`text-display ${theme.heading}`}>
           {t('mood.mood_container.mood_feeling', {
-            mood: currentMood.type.toLowerCase(),
+            mood: selectedMood.type.toLowerCase(),
           })}
         </h1>
         <p className={`text-body ${theme.body}`}>
-          {t(`mood.mood_container.body.${currentMood.type.toLowerCase()}`)}
+          {t(`mood.mood_container.body.${selectedMood.type.toLowerCase()}`)}
         </p>
       </div>
       <Lottie
-        src={`/emojis/${currentMood.type.toLowerCase()}.json`}
+        src={`/emojis/${selectedMood.type.toLowerCase()}.json`}
         loop
         autoplay
         style={{ height: 260, width: 260 }}

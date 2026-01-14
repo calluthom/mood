@@ -6,6 +6,8 @@ import { useSocket } from '../hooks/useSocket';
 
 interface MoodContextType {
   currentMood: Mood | null;
+  selectedMood: Mood | null;
+  setSelectedMood: (mood: Mood) => void;
   allMoods: Mood[];
   isConnected: boolean;
 }
@@ -20,6 +22,7 @@ interface MoodProviderProps {
 export function MoodProvider({ children, initialMoods }: MoodProviderProps) {
   const { socket, isConnected } = useSocket();
   const [allMoods, setAllMoods] = useState<Mood[]>(initialMoods);
+  const [selectedMood, setSelectedMood] = useState<Mood | null>(initialMoods[0] ?? null);
 
   const currentMood = allMoods[0] ?? null;
 
@@ -28,6 +31,7 @@ export function MoodProvider({ children, initialMoods }: MoodProviderProps) {
 
     socket.on('moodCreated', (mood: Mood) => {
       setAllMoods((prev) => [mood, ...prev]);
+      setSelectedMood(mood);
     });
 
     return () => {
@@ -36,7 +40,7 @@ export function MoodProvider({ children, initialMoods }: MoodProviderProps) {
   }, [socket]);
 
   return (
-    <MoodContext.Provider value={{ currentMood, allMoods, isConnected }}>
+    <MoodContext.Provider value={{ currentMood, selectedMood, setSelectedMood, allMoods, isConnected }}>
       {children}
     </MoodContext.Provider>
   );
