@@ -12,6 +12,7 @@ interface MoodCardProps {
   size?: MoodCardSize;
   moodType: MoodType;
   createdAt?: string;
+  isSelected?: boolean;
   onClick: () => void;
 }
 
@@ -38,6 +39,7 @@ export default function MoodCard({
   moodType,
   createdAt,
   size = MoodCardSize.Regular,
+  isSelected = false,
   onClick,
 }: MoodCardProps) {
   const theme = sizeTheme[size];
@@ -45,7 +47,7 @@ export default function MoodCard({
   return (
     <button
       onClick={onClick}
-      className={`group flex ${theme.container} bg-white cursor-pointer hover:bg-[#C2C0FA80] transition-colors`}
+      className={`group flex ${theme.container} bg-white cursor-pointer hover:bg-[#C2C0FA80] transition-colors border-2 ${isSelected ? 'border-lavender-300' : 'border-transparent'}`}
     >
       <div
         className={`relative ${theme.emoji} group-hover:brightness-75 transition-all`}

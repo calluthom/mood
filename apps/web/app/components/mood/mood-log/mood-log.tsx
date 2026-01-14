@@ -4,7 +4,7 @@ import { useMood } from '../../../providers/mood-provider';
 import MoodCard from '../mood-card';
 
 export default function MoodLog() {
-  const { allMoods, setSelectedMood } = useMood();
+  const { allMoods, selectedMood, setSelectedMood } = useMood();
 
   return (
     <div className="flex flex-col gap-2">
@@ -13,6 +13,7 @@ export default function MoodLog() {
           key={index}
           moodType={mood.type}
           createdAt={new Date(mood.createdAt).toDateString()}
+          isSelected={selectedMood?.id === mood.id}
           onClick={() => setSelectedMood(mood)}
         />
       ))}
